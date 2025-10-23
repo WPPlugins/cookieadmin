@@ -472,12 +472,6 @@ document.addEventListener("DOMContentLoaded", function() {
 		cookieadmin_toggle_overlay();
 
 		cookieadmin_set_consent(prefer, days);
-		
-		if(!!cookieadmin_policy.reload_on_consent){
-			location.reload();
-		}else{
-			cookieadmin_restore_cookies(prefer);
-		}
 	});
 
 
@@ -502,12 +496,6 @@ document.addEventListener("DOMContentLoaded", function() {
 			var prefer2 = e.classList.contains("cookieadmin_reject_btn") ? {reject: "true"} : {accept: "true"};
 			
 			cookieadmin_set_consent(prefer2, days);
-			
-			if(!!cookieadmin_policy.reload_on_consent){
-				location.reload();
-			}else{
-				cookieadmin_restore_cookies(prefer2);
-			}
 		});
 	});
 	
@@ -558,15 +546,20 @@ document.addEventListener("DOMContentLoaded", function() {
 
 function cookieadmin_set_consent(prefrenc, days){
 	
-	var cookieadmin_consent = prefrenc;
-	
 	if (typeof cookieadmin_pro_set_consent === "function") {
-		consent_id = cookieadmin_pro_set_consent(prefrenc, days);
+		return cookieadmin_pro_set_consent(prefrenc, days);
+	}else{
+		return cookieadmin_save_consent_cookie(prefrenc, days);
+	}
+}
+
+function cookieadmin_save_consent_cookie(prefrenc, days, consent_id){
+	
+	var cookieadmin_consent = prefrenc;
 		
-		if(consent_id){
-			cookieadmin_is_consent.consent = consent_id;
-			cookieadmin_consent['consent'] = consent_id;
-		}
+	if(consent_id){
+		cookieadmin_is_consent.consent = consent_id;
+		cookieadmin_consent['consent'] = consent_id;
 	}
 	
 	if(!cookieadmin_is_consent.consent){
@@ -582,5 +575,10 @@ function cookieadmin_set_consent(prefrenc, days){
 		cookieadmin_update_gcm(1);
 	}
 	
+	if(!!cookieadmin_policy.reload_on_consent){
+		location.reload();
+	}else{
+		cookieadmin_restore_cookies(prefrenc);
+	}
 }
 

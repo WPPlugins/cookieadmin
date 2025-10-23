@@ -382,7 +382,7 @@ class Admin{
 					<div class="cookieadmin-setting cookieadmin-manager-cookie-scan">
 						<label class="cookieadmin-title">'.esc_html__('Scanned Cookies', 'cookieadmin').'</label>
 						<div class="cookieadmin-setting-contents cookieadmin-cookie-scan">
-							<input type="button" class="cookieadmin-btn cookieadmin-btn-primary cookieadmin-scan" value="Scan Cookies">
+							<input type="button" class="cookieadmin-btn cookieadmin-btn-primary cookieadmin-scan" value="'.esc_html__('Scan Cookies', 'cookieadmin').'">
 						</div>
 						<div class="cookieadmin-manager-result">
 							<table class="cookieadmin-table cookieadmin-cookie-categorized">
