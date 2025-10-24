@@ -4,7 +4,7 @@ Tags: cookie, notice, banner, consent, gdpr
 Requires at least: 4.4
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: LGPLv2.1
 License URI: http://www.gnu.org/licenses/lgpl-2.1.html
 
@@ -72,6 +72,9 @@ That's it. You're done!
 == Screenshots ==
 
 == Changelog ==
+
+= 1.1.3 =
+* [Bug Fix] Cookie Consent js file was being enqueued while editing pages/posts from WordPress admin. Now the Cookie banner and the js will not be loaded in editor mode.
 
 = 1.1.2 =
 * [Pro Feature] Added German Formal & Romanian languages.
