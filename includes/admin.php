@@ -55,6 +55,9 @@ class Admin{
 			$policy['cookieadmin_nonce'] = wp_create_nonce('cookieadmin_admin_js_nonce');
 			//cookieadmin_r_print($policy);die();
 			
+			$policy['lang']['show_more'] = __('Show more', 'cookieadmin');
+			$policy['lang']['show_less'] = __('Show less', 'cookieadmin');
+			
 			wp_localize_script('cookieadmin_js', 'cookieadmin_policy', $policy);
 		}
 		
